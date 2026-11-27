@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["raven-motion-jni"]
+# `libs/weave-motion` is a git submodule with its own workspace. Excluding it
+# keeps its crates out of this workspace (they would otherwise become implicit
+# members as path dependencies under this directory) while still letting
+# `raven-motion-jni` depend on them by path.
+#
+# weave-motion's crates reference each other only by path, never through cargo
+# git dependencies, so exactly one copy of each weave crate is built and no
+# `[patch]` section is needed. If a future weave-motion pulls weave crates via
+# git, add a `[patch."https://github.com/maxmaster55/weave-motion"]` section
+# here pointing at `libs/weave-motion/crates/...` to keep that true.
+exclude = ["libs"]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

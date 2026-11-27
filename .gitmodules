@@ -1,0 +1,3 @@
+[submodule "libs/weave-motion"]
+	path = libs/weave-motion
+	url = https://github.com/maxmaster55/weave-motion.git

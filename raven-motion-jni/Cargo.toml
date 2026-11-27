@@ -1,0 +1,15 @@
+[package]
+name = "raven-motion-jni"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "JNI bridge from the raven-motion Kotlin/Compose library to weave-motion. No dependencies beyond weaver-motion."
+license = "Apache-2.0"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+# Path into the pinned git submodule (see .gitmodules); never a copy.
+weaver-motion = { path = "../libs/weave-motion/crates/weaver-motion" }
