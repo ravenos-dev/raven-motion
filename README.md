@@ -38,6 +38,12 @@ body.retarget(0, 0f, velocity = -900f)
 delay(weaveStaggerDelayMillis(index, count))
 ```
 
+Consuming apps must set `ndk { abiFilters += listOf("arm64-v8a", "x86_64") }`: the
+library ships the native code for those two ABIs only (the Pixel 10 is arm64-v8a)
+and the filter does not propagate from a library. On any other ABI every API throws
+`IllegalStateException`; `weaveMotionAvailable` tells a consumer to use Compose's
+own specs instead.
+
 Roles and schemes are weave's: `SpatialFast/Default/Slow` move things,
 `EffectsFast/Default/Slow` fade and recolour (never overshoot);
 `MotionScheme.Standard` (default), `Expressive` (bouncy, for rare moments),

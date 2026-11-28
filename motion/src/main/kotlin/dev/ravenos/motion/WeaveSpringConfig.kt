@@ -31,6 +31,7 @@ data class WeaveSpringConfig internal constructor(
      * Use 0.5 for pixels, 0.001 for scale, 1/255 for opacity.
      */
     fun withSettleThreshold(threshold: Double): WeaveSpringConfig {
+        NativeMotion.requireLoaded()
         val encoded = encode()
         require(NativeMotion.springWithSettleThreshold(encoded, threshold)) { "invalid settle threshold $threshold" }
         return decode(encoded)
@@ -48,6 +49,7 @@ data class WeaveSpringConfig internal constructor(
 
     companion object {
         private val roleTable: List<WeaveSpringConfig> by lazy {
+            NativeMotion.requireLoaded()
             MotionScheme.entries.flatMap { scheme ->
                 MotionRole.entries.map { role ->
                     val out = DoubleArray(NativeMotion.CONFIG_LEN)
@@ -77,6 +79,7 @@ data class WeaveSpringConfig internal constructor(
             }
 
         private inline fun build(what: String, native: (DoubleArray) -> Boolean): WeaveSpringConfig {
+            NativeMotion.requireLoaded()
             val out = DoubleArray(NativeMotion.CONFIG_LEN)
             require(native(out)) { "weave rejected spring ($what)" }
             return decode(out)

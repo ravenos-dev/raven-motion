@@ -48,5 +48,14 @@ enum class MotionScheme {
 }
 
 /** Start delay of item [index] in a group of [count] items (weave's stagger rule), in milliseconds. */
-fun weaveStaggerDelayMillis(index: Int, count: Int): Long =
-    Math.round(NativeMotion.staggerDelay(index, count) * 1000.0)
+fun weaveStaggerDelayMillis(index: Int, count: Int): Long {
+    NativeMotion.requireLoaded()
+    return Math.round(NativeMotion.staggerDelay(index, count) * 1000.0)
+}
+
+/**
+ * True when the native weave-motion library loaded on this device. False on an ABI raven-motion does not ship; every
+ * raven-motion API then throws [IllegalStateException], so a consumer that cannot rule that out uses Compose's own
+ * `spring()`/`tween()` instead.
+ */
+val weaveMotionAvailable: Boolean get() = NativeMotion.loadError == null
