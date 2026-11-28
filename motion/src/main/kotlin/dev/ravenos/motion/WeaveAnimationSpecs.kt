@@ -42,7 +42,10 @@ fun <T> weaveTween(
     durationMillis: Int = 200,
     delayMillis: Int = 0,
     easing: WeaveEasing = WeaveEasing.EaseInOut,
-): FiniteAnimationSpec<T> = WeaveSpec(WeaveFloatTweenSpec(durationMillis, delayMillis, easing))
+): FiniteAnimationSpec<T> {
+    NativeMotion.requireLoaded()
+    return WeaveSpec(WeaveFloatTweenSpec(durationMillis, delayMillis, easing))
+}
 
 /** Lifts a per-dimension [FloatAnimationSpec] to any type, like Compose's own specs do. */
 @Immutable

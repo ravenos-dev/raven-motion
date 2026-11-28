@@ -14,10 +14,27 @@ package dev.ravenos.motion
  * whether weave accepted the input. Layouts are mirrored in `bridge.rs`.
  */
 internal object NativeMotion {
-    init {
-        // Packaged per ABI by cargoBuildAndroid; host JVM tests get it from
-        // java.library.path (target/release).
+    /**
+     * Why the library could not be loaded, or null. Packaged per ABI by cargoBuildAndroid (arm64-v8a, x86_64); host
+     * JVM tests get it from java.library.path (target/release). Recorded rather than thrown, so a missing ABI is a
+     * catchable [IllegalStateException] from [requireLoaded] instead of an ExceptionInInitializerError.
+     */
+    val loadError: Throwable? = try {
         System.loadLibrary("raven_motion_jni")
+        null
+    } catch (e: UnsatisfiedLinkError) {
+        e
+    }
+
+    /** Called by every public entry point before its first native call. */
+    fun requireLoaded() {
+        loadError?.let {
+            throw IllegalStateException(
+                "raven_motion_jni is not loadable on this device; raven-motion ships arm64-v8a and x86_64 only " +
+                    "(set the app's abiFilters to those). Check weaveMotionAvailable to fall back.",
+                it,
+            )
+        }
     }
 
     /** `[mass, stiffness, dampingRatio, positionEpsilon, velocityEpsilon]`. */

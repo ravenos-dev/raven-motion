@@ -169,6 +169,14 @@ class WeaveSpring(initialValue: Float, config: WeaveSpringConfig) : State<Float>
     /** See [WeaveSpringGroup.retarget]. */
     fun retarget(target: Float, velocity: Float = Float.NaN): Boolean = group.retarget(0, target, velocity)
 
+    /**
+     * Points the spring at [target] unless that already is its target: the first composition of
+     * [rememberWeaveSpring] would otherwise start the frame loop for a spring already at rest there.
+     */
+    internal fun follow(target: Float) {
+        if (target != this.target) retarget(target)
+    }
+
     fun snap(value: Float) = group.snap(0, value)
 
     fun step(dtSeconds: Double): Boolean = group.step(dtSeconds)
@@ -201,7 +209,7 @@ fun rememberWeaveSpring(
 ): WeaveSpring {
     val spring = remember { WeaveSpring(initialValue, config) }
     LaunchedEffect(spring, config) { spring.config = config }
-    LaunchedEffect(spring, target) { spring.retarget(target) }
+    LaunchedEffect(spring, target) { spring.follow(target) }
     LaunchedEffect(spring) { spring.run() }
     return spring
 }

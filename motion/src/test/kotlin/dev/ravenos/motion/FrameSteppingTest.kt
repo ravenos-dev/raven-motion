@@ -30,6 +30,23 @@ class FrameSteppingTest {
     }
 
     @Test
+    fun followingTheTargetItRestsOnStartsNothing() {
+        // rememberWeaveSpring's first composition: initialValue == target. No retarget, no frame loop.
+        val spring = WeaveSpring(5f, bouncy)
+        spring.follow(5f)
+        assertTrue(spring.isSettled)
+        spring.follow(6f)
+        assertFalse(spring.isSettled)
+        assertEquals(6f, spring.target)
+    }
+
+    @Test
+    fun nativeLibraryLoadedOnTheHost() {
+        assertTrue(weaveMotionAvailable)
+        NativeMotion.requireLoaded()
+    }
+
+    @Test
     fun stepMatchesClosedForm() {
         val spring = WeaveSpring(0f, bouncy)
         spring.retarget(100f)
