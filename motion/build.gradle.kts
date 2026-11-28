@@ -53,7 +53,7 @@ val rustSources = files(
     rustRoot.dir("libs/weave-motion/crates/weaver-motion"),
 )
 
-// arm64-v8a for devices (the P40 and other 64-bit phones), x86_64 for emulators.
+// arm64-v8a for devices (Pixel 10 and other 64-bit phones), x86_64 for emulators.
 val androidAbis = listOf("arm64-v8a", "x86_64")
 val androidJniLibs = layout.buildDirectory.dir("rust/jniLibs")
 

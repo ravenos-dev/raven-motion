@@ -64,7 +64,7 @@ private fun DemoCard(title: String, subtitle: String, content: @Composable () ->
     }
 }
 
-private val inbox = listOf("Homelab backup finished", "Agent: 3 tasks done", "nova 11i synced", "P40 battery 82%", "New build ready")
+private val inbox = listOf("Homelab backup finished", "Agent: 3 tasks done", "Pixel 10 synced", "Pixel 10 battery 82%", "New build ready")
 
 /** Rows slide and fade in on weave's stagger, via animateFloatAsState + weaveSpring. */
 @Composable
