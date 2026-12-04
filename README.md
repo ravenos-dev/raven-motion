@@ -98,6 +98,51 @@ weave-motion's crates depend on each other by path only, so one copy of each is
 built. If it ever pulls weave crates over git, add a `[patch]` section in the
 root `Cargo.toml` pointing back into `libs/weave-motion` (see the comment there).
 
+## Support
+
+| | |
+|---|---|
+| minSdk | 26 |
+| ABIs | arm64-v8a, x86_64 (consumers must set `ndk { abiFilters }`) |
+| Toolchain | JDK 17+, Android SDK (compileSdk 36); Rust (`cargo`), the Android NDK (r27c tested) and `cargo install cargo-ndk` for the native part |
+| Maven artifact | none: consume as a git submodule (below) |
+| Status | pre-1.0, API may change |
+
+## Install (git submodule + includeBuild)
+
+There is no Maven publishing. Pin the library as a submodule:
+
+```bash
+git submodule add https://github.com/ravenos-dev/raven-motion libs/raven-motion
+git submodule update --init --recursive
+```
+
+```kotlin
+// settings.gradle.kts
+includeBuild("libs/raven-motion") {
+    dependencySubstitution {
+        substitute(module("dev.ravenos.motion:motion")).using(project(":motion"))
+    }
+}
+
+// module build.gradle.kts
+dependencies { implementation("dev.ravenos.motion:motion") }
+```
+
+The app must use the same AGP and Kotlin versions as this build (Gradle refuses two AGP versions in one composite).
+Alternatively `include()` the module directory under your own plugins; its build script applies plugins without versions.
+The Gradle build runs `cargo ndk` for you, so `ANDROID_NDK_HOME` and cargo must be set up first.
+
+## Third-party licences
+
+| Component | Source | Licence |
+|---|---|---|
+| `libs/weave-motion` (submodule) | https://github.com/maxmaster55/weave-motion | MIT OR Apache-2.0 |
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Licensed under Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
 ## License
 
 Apache-2.0. weave-motion is MIT OR Apache-2.0.
