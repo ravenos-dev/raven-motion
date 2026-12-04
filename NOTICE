@@ -1,0 +1,8 @@
+raven-motion
+Copyright (c) 2026 Raven OS contributors
+
+This product is licensed under the Apache-2.0 licence (see LICENSE).
+
+Third-party components:
+  - libs/weave-motion (https://github.com/maxmaster55/weave-motion) — MIT OR Apache-2.0
+Each keeps its own licence in its own repository.
